@@ -1,0 +1,173 @@
+function renderizarProdutos() {
+  const grade = document.getElementById("grade-produtos");
+  if (!grade) {
+    return;
+  }
+  grade.innerHTML = "";
+  PRODUTOS.filter(function (produto) {
+    return produto.ativo;
+  }).forEach(function (produto) {
+    const card = document.createElement("article");
+    card.className = "card-produto";
+
+    const imagem = document.createElement("img");
+    imagem.src = produto.imagem;
+    imagem.alt = produto.nome;
+    imagem.className = "produto-imagem";
+
+    const info = document.createElement("div");
+    info.className = "produto-info";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = produto.nome;
+
+    const descricao = document.createElement("p");
+    descricao.className = "produto-descricao";
+    descricao.textContent = produto.descricao;
+
+    const preco = document.createElement("p");
+    preco.className = "produto-preco";
+    preco.textContent = formatarPreco(produto.preco);
+
+    const acoes = document.createElement("div");
+    acoes.className = "produto-acoes";
+
+    const select = document.createElement("select");
+    select.className = "produto-tamanho";
+    select.setAttribute("aria-label", "Tamanho da " + produto.nome);
+    produto.tamanhos.forEach(function (tamanho) {
+      const opcao = document.createElement("option");
+      opcao.value = tamanho;
+      opcao.textContent = "Tam. " + tamanho;
+      select.appendChild(opcao);
+    });
+
+    const botao = document.createElement("button");
+    botao.className = "botao botao-primario";
+    botao.textContent = "Adicionar";
+    botao.addEventListener("click", function () {
+      adicionarAoCarrinho(produto.id, select.value, 1);
+      renderizarCarrinho();
+      exibirAviso(produto.nome + " adicionado ao carrinho!");
+    });
+
+    acoes.appendChild(select);
+    acoes.appendChild(botao);
+    info.appendChild(titulo);
+    info.appendChild(descricao);
+    info.appendChild(preco);
+    info.appendChild(acoes);
+    card.appendChild(imagem);
+    card.appendChild(info);
+    grade.appendChild(card);
+  });
+}
+
+function renderizarCarrinho() {
+  const container = document.getElementById("carrinho-itens");
+  if (!container) {
+    return;
+  }
+  const itens = obterDetalheCarrinho();
+  const vazio = document.getElementById("carrinho-vazio");
+  const rodape = document.getElementById("carrinho-rodape");
+  container.innerHTML = "";
+
+  if (itens.length === 0) {
+    vazio.hidden = false;
+    rodape.hidden = true;
+    return;
+  }
+
+  vazio.hidden = true;
+  rodape.hidden = false;
+
+  itens.forEach(function (item) {
+    const linha = document.createElement("div");
+    linha.className = "carrinho-item";
+
+    const imagem = document.createElement("img");
+    imagem.src = item.imagem;
+    imagem.alt = item.nome;
+    imagem.className = "carrinho-item-imagem";
+
+    const dados = document.createElement("div");
+    dados.className = "carrinho-item-dados";
+
+    const nome = document.createElement("strong");
+    nome.textContent = item.nome;
+
+    const detalhes = document.createElement("span");
+    detalhes.textContent = "Tam. " + item.tamanho + " | " + formatarPreco(item.preco) + " cada";
+
+    dados.appendChild(nome);
+    dados.appendChild(detalhes);
+
+    const controles = document.createElement("div");
+    controles.className = "carrinho-item-controles";
+
+    const botaoMenos = document.createElement("button");
+    botaoMenos.textContent = "−";
+    botaoMenos.setAttribute("aria-label", "Diminuir quantidade");
+    botaoMenos.addEventListener("click", function () {
+      alterarQuantidade(item.produtoId, item.tamanho, item.quantidade - 1);
+      renderizarCarrinho();
+    });
+
+    const quantidade = document.createElement("span");
+    quantidade.textContent = item.quantidade;
+
+    const botaoMais = document.createElement("button");
+    botaoMais.textContent = "+";
+    botaoMais.setAttribute("aria-label", "Aumentar quantidade");
+    botaoMais.addEventListener("click", function () {
+      alterarQuantidade(item.produtoId, item.tamanho, item.quantidade + 1);
+      renderizarCarrinho();
+    });
+
+    const subtotal = document.createElement("strong");
+    subtotal.className = "carrinho-item-subtotal";
+    subtotal.textContent = formatarPreco(item.subtotal);
+
+    const botaoRemover = document.createElement("button");
+    botaoRemover.className = "botao-remover";
+    botaoRemover.textContent = "Remover";
+    botaoRemover.addEventListener("click", function () {
+      removerDoCarrinho(item.produtoId, item.tamanho);
+      renderizarCarrinho();
+    });
+
+    controles.appendChild(botaoMenos);
+    controles.appendChild(quantidade);
+    controles.appendChild(botaoMais);
+    controles.appendChild(subtotal);
+    controles.appendChild(botaoRemover);
+
+    linha.appendChild(imagem);
+    linha.appendChild(dados);
+    linha.appendChild(controles);
+    container.appendChild(linha);
+  });
+
+  document.getElementById("carrinho-total").textContent = formatarPreco(totalCarrinho());
+}
+
+function exibirAviso(mensagem) {
+  let aviso = document.getElementById("aviso-carrinho");
+  if (!aviso) {
+    aviso = document.createElement("div");
+    aviso.id = "aviso-carrinho";
+    aviso.className = "aviso-carrinho";
+    document.body.appendChild(aviso);
+  }
+  aviso.textContent = mensagem;
+  aviso.classList.add("visivel");
+  setTimeout(function () {
+    aviso.classList.remove("visivel");
+  }, 2500);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  renderizarProdutos();
+  renderizarCarrinho();
+});
