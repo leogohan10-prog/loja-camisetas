@@ -33,8 +33,12 @@ export default async function handler(req, res) {
     return;
   }
 
+  const formatarCep = function (cep) {
+    return String(cep).replace(/\D/g, "").replace(/(\d{5})(\d{3})/, "$1-$2");
+  };
+
   const volume = [{
-    weight: Number(process.env.PESO_PACOTE || 500),
+    weight: Number(process.env.PESO_PACOTE || 0.5),
     length: Number(process.env.COMPRIMENTO_PACOTE || 30),
     height: Number(process.env.ALTURA_PACOTE || 5),
     width: Number(process.env.LARGURA_PACOTE || 20)
@@ -49,8 +53,8 @@ export default async function handler(req, res) {
         "Authorization": "Bearer " + token
       },
       body: JSON.stringify({
-        from: { postal_code: cepOrigem },
-        to: { postal_code: cepDestino },
+        from: { postal_code: formatarCep(cepOrigem) },
+        to: { postal_code: formatarCep(cepDestino) },
         volume: volume
       })
     });
