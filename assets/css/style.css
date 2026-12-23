@@ -801,3 +801,50 @@ form .opcao-inline input {
 .hero-conteudo p {
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
 }
+
+.frete-secao {
+  margin-top: 20px;
+}
+
+.frete-secao h3 {
+  margin-bottom: 10px;
+}
+
+.frete-status {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.frete-opcoes {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+form .frete-opcao {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--superficie-escura);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  margin: 0;
+  font-weight: 400;
+}
+
+form .frete-opcao.selecionada {
+  border-color: var(--dourado);
+}
+
+form .frete-opcao input {
+  width: auto;
+}
+
+.resumo-frete {
+  color: var(--texto-suave);
+  margin-bottom: 8px;
+}

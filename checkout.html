@@ -28,6 +28,7 @@
       <section>
         <h2>Resumo do pedido</h2>
         <div id="resumo-itens" class="resumo-itens"></div>
+        <p id="resumo-frete" class="resumo-frete" hidden>Frete: <strong id="resumo-frete-valor"></strong></p>
         <p class="carrinho-total">Total: <strong id="resumo-total"></strong></p>
       </section>
 
@@ -64,6 +65,13 @@
 
             <label for="endereco-cep">CEP</label>
             <input type="text" id="endereco-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000">
+          </div>
+
+          <div id="frete-secao" class="frete-secao" hidden>
+            <h3>Cálculo de frete</h3>
+            <button type="button" id="calcular-frete" class="botao">Calcular frete</button>
+            <p id="frete-status" class="frete-status"></p>
+            <div id="frete-opcoes" class="frete-opcoes"></div>
           </div>
 
           <p class="aviso-pagamento">
