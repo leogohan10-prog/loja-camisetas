@@ -13,9 +13,10 @@ Loja virtual de camisetas **Alto Padrão**. Site estático (HTML, CSS e JavaScri
 
 Abra `assets/js/produtos.js` e altere a lista `PRODUTOS`:
 
-- `nome`, `descricao`, `preco` (em reais), `imagem`, `tamanhos` e `ativo`
+- `nome`, `descricao`, `preco` (em reais), `tamanhos` e `ativo`
+- `fotos`: lista de imagens do card. A primeira é a foto de capa; as demais aparecem nas miniaturas para o cliente trocar de ângulo
+- Para adicionar fotos, salve em `assets/img/produtos/` e inclua na lista `fotos` com `src` (caminho) e `visao` (nome do ângulo)
 - Para ativar ou desativar um produto, mude `ativo` para `true` ou `false`
-- Para trocar a foto, coloque a imagem em `assets/img/` e atualize o caminho
 
 ## Como receber os pedidos no seu WhatsApp
 
