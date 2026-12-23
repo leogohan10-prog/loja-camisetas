@@ -126,6 +126,8 @@ h2,
 }
 
 .hero {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(135deg, #141416 0%, #232326 100%);
   border-bottom: 1px solid rgba(212, 175, 55, 0.2);
   color: #fff;
@@ -770,4 +772,32 @@ form .opcao-inline input {
   color: var(--dourado-claro);
   text-align: center;
   font-size: 0.95rem;
+}
+
+.hero-ondas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-sobreposicao {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(15, 15, 17, 0.78) 0%,
+    rgba(15, 15, 17, 0.4) 55%,
+    rgba(15, 15, 17, 0.12) 100%
+  );
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-conteudo h1,
+.hero-conteudo p {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
 }
