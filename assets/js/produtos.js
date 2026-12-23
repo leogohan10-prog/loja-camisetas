@@ -13,11 +13,11 @@ const PRODUTOS = [
     tamanhos: ["P", "M", "G", "GG"],
     ativo: true,
     fotos: [
-      { src: "assets/img/produtos/preta-capa.jpeg", visao: "Capa" },
-      { src: "assets/img/produtos/preta-frente.jpeg", visao: "Frente" },
-      { src: "assets/img/produtos/preta-costas.jpeg", visao: "Costas" },
-      { src: "assets/img/produtos/preta-gola.jpeg", visao: "Gola" },
-      { src: "assets/img/produtos/preta-ombro.jpeg", visao: "Ombro" }
+      { src: "assets/img/produtos/preta-capa.webp", visao: "Capa" },
+      { src: "assets/img/produtos/preta-frente.webp", visao: "Frente" },
+      { src: "assets/img/produtos/preta-costas.webp", visao: "Costas" },
+      { src: "assets/img/produtos/preta-gola.webp", visao: "Gola" },
+      { src: "assets/img/produtos/preta-ombro.webp", visao: "Ombro" }
     ]
   },
   {
@@ -28,11 +28,11 @@ const PRODUTOS = [
     tamanhos: ["P", "M", "G", "GG"],
     ativo: true,
     fotos: [
-      { src: "assets/img/produtos/branca-capa.jpeg", visao: "Capa" },
-      { src: "assets/img/produtos/branca-frente.jpeg", visao: "Frente" },
-      { src: "assets/img/produtos/branca-costas.jpeg", visao: "Costas" },
-      { src: "assets/img/produtos/branca-gola.jpeg", visao: "Gola" },
-      { src: "assets/img/produtos/branca-ombro.jpeg", visao: "Ombro" }
+      { src: "assets/img/produtos/branca-capa.webp", visao: "Capa" },
+      { src: "assets/img/produtos/branca-frente.webp", visao: "Frente" },
+      { src: "assets/img/produtos/branca-costas.webp", visao: "Costas" },
+      { src: "assets/img/produtos/branca-gola.webp", visao: "Gola" },
+      { src: "assets/img/produtos/branca-ombro.webp", visao: "Ombro" }
     ]
   },
   {
@@ -43,11 +43,11 @@ const PRODUTOS = [
     tamanhos: ["P", "M", "G", "GG"],
     ativo: true,
     fotos: [
-      { src: "assets/img/produtos/oversized-preta-capa.jpeg", visao: "Capa" },
-      { src: "assets/img/produtos/oversized-preta-frente.jpeg", visao: "Frente" },
-      { src: "assets/img/produtos/oversized-preta-costas.jpeg", visao: "Costas" },
-      { src: "assets/img/produtos/oversized-preta-gola.jpeg", visao: "Gola" },
-      { src: "assets/img/produtos/oversized-preta-ombro.jpeg", visao: "Ombro" }
+      { src: "assets/img/produtos/oversized-preta-capa.webp", visao: "Capa" },
+      { src: "assets/img/produtos/oversized-preta-frente.webp", visao: "Frente" },
+      { src: "assets/img/produtos/oversized-preta-costas.webp", visao: "Costas" },
+      { src: "assets/img/produtos/oversized-preta-gola.webp", visao: "Gola" },
+      { src: "assets/img/produtos/oversized-preta-ombro.webp", visao: "Ombro" }
     ]
   },
   {
@@ -58,11 +58,11 @@ const PRODUTOS = [
     tamanhos: ["P", "M", "G", "GG"],
     ativo: true,
     fotos: [
-      { src: "assets/img/produtos/oversized-branca-capa.jpeg", visao: "Capa" },
-      { src: "assets/img/produtos/oversized-branca-frente.jpeg", visao: "Frente" },
-      { src: "assets/img/produtos/oversized-branca-costas.jpeg", visao: "Costas" },
-      { src: "assets/img/produtos/oversized-branca-gola.jpeg", visao: "Gola" },
-      { src: "assets/img/produtos/oversized-branca-ombro.jpeg", visao: "Ombro" }
+      { src: "assets/img/produtos/oversized-branca-capa.webp", visao: "Capa" },
+      { src: "assets/img/produtos/oversized-branca-frente.webp", visao: "Frente" },
+      { src: "assets/img/produtos/oversized-branca-costas.webp", visao: "Costas" },
+      { src: "assets/img/produtos/oversized-branca-gola.webp", visao: "Gola" },
+      { src: "assets/img/produtos/oversized-branca-ombro.webp", visao: "Ombro" }
     ]
   },
   {
@@ -73,10 +73,10 @@ const PRODUTOS = [
     tamanhos: ["P", "M", "G", "GG"],
     ativo: true,
     fotos: [
-      { src: "assets/img/produtos/estonada-frente.jpeg", visao: "Frente" },
-      { src: "assets/img/produtos/estonada-costas.jpeg", visao: "Costas" },
-      { src: "assets/img/produtos/estonada-gola.jpeg", visao: "Gola" },
-      { src: "assets/img/produtos/estonada-ombro.jpeg", visao: "Ombro" }
+      { src: "assets/img/produtos/estonada-frente.webp", visao: "Frente" },
+      { src: "assets/img/produtos/estonada-costas.webp", visao: "Costas" },
+      { src: "assets/img/produtos/estonada-gola.webp", visao: "Gola" },
+      { src: "assets/img/produtos/estonada-ombro.webp", visao: "Ombro" }
     ]
   }
 ];

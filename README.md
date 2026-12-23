@@ -6,6 +6,7 @@ Loja virtual de camisetas **Alto Padrão**. Site estático (HTML, CSS e JavaScri
 
 - `index.html`: vitrine com o catálogo de camisetas e carrinho de compras em pop-up (botão no topo)
 - `checkout.html`: resumo do pedido, dados do cliente e envio do pedido pelo WhatsApp
+- As fotos dos produtos têm fundo removido (WebP com transparência) e podem ser **clicadas para visualizar ampliada**, com navegação entre os angulos
 - O carrinho fica salvo no navegador do cliente (localStorage)
 - Nenhum dado de cartão é coletado ou armazenado: o pagamento é combinado na confirmação do pedido
 
