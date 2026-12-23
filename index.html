@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Loja Alto Padrão - camisetas de qualidade premium.">
+  <title>Alto Padrão | Camisetas</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">ALTO <span>PADRÃO</span></a>
+      <nav class="navegacao">
+        <a href="#catalogo">Camisetas</a>
+        <a href="#carrinho">Carrinho <span id="carrinho-contador" class="badge">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Camisetas Alto Padrão</h1>
+      <p>Qualidade premium, estilo único. Escolha a sua!</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="catalogo">
+      <h2>Nossas camisetas</h2>
+      <div id="grade-produtos" class="grade-produtos"></div>
+    </section>
+
+    <section id="carrinho">
+      <h2>Seu carrinho</h2>
+      <p id="carrinho-vazio" class="vazio">Seu carrinho está vazio.</p>
+      <div id="carrinho-itens"></div>
+      <div id="carrinho-rodape" class="carrinho-rodape" hidden>
+        <p class="carrinho-total">Total: <strong id="carrinho-total"></strong></p>
+        <a href="checkout.html" class="botao botao-primario">Finalizar pedido</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Alto Padrão &copy; 2025 - Camisetas de qualidade.</p>
+      <p>Compra segura: nenhum dado de cartão é armazenado neste site.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/produtos.js"></script>
+  <script src="assets/js/carrinho.js"></script>
+  <script src="assets/js/loja.js"></script>
+</body>
+</html>

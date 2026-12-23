@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Finalize seu pedido - Loja Alto Padrão.">
+  <title>Finalizar pedido | Alto Padrão</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="index.html" class="logo">ALTO <span>PADRÃO</span></a>
+      <nav class="navegacao">
+        <a href="index.html">Continuar comprando</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Finalizar pedido</h1>
+
+    <p id="checkout-vazio" class="vazio" hidden>
+      Seu carrinho está vazio. <a href="index.html">Ver camisetas</a>.
+    </p>
+
+    <div id="checkout-conteudo" class="checkout-grade">
+      <section>
+        <h2>Resumo do pedido</h2>
+        <div id="resumo-itens" class="resumo-itens"></div>
+        <p class="carrinho-total">Total: <strong id="resumo-total"></strong></p>
+      </section>
+
+      <section>
+        <h2>Seus dados</h2>
+        <form id="form-checkout">
+          <label for="cliente-nome">Nome completo</label>
+          <input type="text" id="cliente-nome" required autocomplete="name">
+
+          <label for="cliente-whatsapp">WhatsApp</label>
+          <input type="tel" id="cliente-whatsapp" required autocomplete="tel" placeholder="(11) 99999-9999">
+
+          <fieldset>
+            <legend>Como você quer receber?</legend>
+            <label class="opcao-inline">
+              <input type="radio" name="metodoEntrega" value="entrega" checked>
+              Entrega em casa
+            </label>
+            <label class="opcao-inline">
+              <input type="radio" name="metodoEntrega" value="retirada">
+              Retirada na loja
+            </label>
+          </fieldset>
+
+          <div id="campos-endereco">
+            <label for="endereco-rua">Rua / Avenida</label>
+            <input type="text" id="endereco-rua" autocomplete="street-address">
+
+            <label for="endereco-numero">Número</label>
+            <input type="text" id="endereco-numero">
+
+            <label for="endereco-cidade">Cidade</label>
+            <input type="text" id="endereco-cidade" autocomplete="address-level2">
+
+            <label for="endereco-cep">CEP</label>
+            <input type="text" id="endereco-cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000">
+          </div>
+
+          <p class="aviso-pagamento">
+            O pagamento é combinado na confirmação do pedido, sem informar dados de cartão neste site.
+          </p>
+
+          <button type="submit" class="botao botao-primario botao-grande">Enviar pedido</button>
+        </form>
+
+        <div id="pedido-resultado" hidden>
+          <h3>Seu pedido está pronto!</h3>
+          <p>Copie a mensagem abaixo e envie para a loja no WhatsApp para confirmar:</p>
+          <textarea id="pedido-mensagem" rows="12" readonly></textarea>
+          <button type="button" id="copiar-pedido" class="botao">Copiar pedido</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Alto Padrão &copy; 2025 - Camisetas de qualidade.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/produtos.js"></script>
+  <script src="assets/js/carrinho.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>
