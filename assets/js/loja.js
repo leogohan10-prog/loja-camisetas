@@ -10,6 +10,8 @@ function renderizarProdutos() {
     const card = document.createElement("article");
     card.className = "card-produto";
 
+    let indiceFoto = 0;
+
     const foto = document.createElement("div");
     foto.className = "produto-foto";
 
@@ -17,6 +19,9 @@ function renderizarProdutos() {
     imagem.src = produto.fotos[0].src;
     imagem.alt = produto.nome + " - " + produto.fotos[0].visao;
     imagem.className = "produto-imagem";
+    imagem.addEventListener("click", function () {
+      abrirAmpliada(produto, indiceFoto);
+    });
 
     const brilho = document.createElement("span");
     brilho.className = "produto-brilho";
@@ -39,6 +44,7 @@ function renderizarProdutos() {
       botaoMiniatura.appendChild(miniatura);
 
       botaoMiniatura.addEventListener("click", function () {
+        indiceFoto = indice;
         imagem.src = fotoProduto.src;
         imagem.alt = produto.nome + " - " + fotoProduto.visao;
         miniaturas.querySelectorAll(".produto-miniatura").forEach(function (botao) {
@@ -206,6 +212,41 @@ function fecharCarrinho() {
   document.body.classList.remove("sem-scroll");
 }
 
+let ampliadaProduto = null;
+let ampliadaIndice = 0;
+
+function abrirAmpliada(produto, indice) {
+  ampliadaProduto = produto;
+  ampliadaIndice = indice;
+  atualizarAmpliada();
+  document.getElementById("modal-ampliada").hidden = false;
+  document.body.classList.add("sem-scroll");
+}
+
+function atualizarAmpliada() {
+  const foto = ampliadaProduto.fotos[ampliadaIndice];
+  const imagem = document.getElementById("ampliada-imagem");
+  imagem.src = foto.src;
+  imagem.alt = ampliadaProduto.nome + " - " + foto.visao;
+  document.getElementById("ampliada-legenda").textContent =
+    ampliadaProduto.nome + " — " + foto.visao +
+    " (" + (ampliadaIndice + 1) + " de " + ampliadaProduto.fotos.length + ")";
+}
+
+function navegarAmpliada(delta) {
+  const total = ampliadaProduto.fotos.length;
+  ampliadaIndice = (ampliadaIndice + delta + total) % total;
+  atualizarAmpliada();
+}
+
+function fecharAmpliada() {
+  document.getElementById("modal-ampliada").hidden = true;
+  ampliadaProduto = null;
+  if (document.getElementById("modal-carrinho").hidden) {
+    document.body.classList.remove("sem-scroll");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   renderizarProdutos();
   renderizarCarrinho();
@@ -224,9 +265,41 @@ document.addEventListener("DOMContentLoaded", function () {
     elemento.addEventListener("click", fecharCarrinho);
   });
 
+  const botaoFecharAmpliada = document.getElementById("fechar-ampliada");
+  if (botaoFecharAmpliada) {
+    botaoFecharAmpliada.addEventListener("click", fecharAmpliada);
+  }
+
+  document.querySelectorAll("[data-fechar-ampliada]").forEach(function (elemento) {
+    elemento.addEventListener("click", fecharAmpliada);
+  });
+
+  const botaoAmpliadaAnterior = document.getElementById("ampliada-anterior");
+  if (botaoAmpliadaAnterior) {
+    botaoAmpliadaAnterior.addEventListener("click", function () {
+      navegarAmpliada(-1);
+    });
+  }
+
+  const botaoAmpliadaProxima = document.getElementById("ampliada-proxima");
+  if (botaoAmpliadaProxima) {
+    botaoAmpliadaProxima.addEventListener("click", function () {
+      navegarAmpliada(1);
+    });
+  }
+
   document.addEventListener("keydown", function (evento) {
     if (evento.key === "Escape") {
       fecharCarrinho();
+      if (ampliadaProduto) {
+        fecharAmpliada();
+      }
+    }
+    if (ampliadaProduto && evento.key === "ArrowLeft") {
+      navegarAmpliada(-1);
+    }
+    if (ampliadaProduto && evento.key === "ArrowRight") {
+      navegarAmpliada(1);
     }
   });
 });
