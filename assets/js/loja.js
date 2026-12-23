@@ -247,9 +247,58 @@ function fecharAmpliada() {
   }
 }
 
+function configurarRedesSociais() {
+  if (CONFIG_LOJA.whatsapp) {
+    const botao = document.createElement("a");
+    botao.className = "botao-whatsapp-flutuante";
+    botao.href = "https://wa.me/" + CONFIG_LOJA.whatsapp.replace(/\D/g, "") +
+      "?text=" + encodeURIComponent("Olá! Tenho uma dúvida sobre as camisetas.");
+    botao.target = "_blank";
+    botao.rel = "noopener";
+    botao.setAttribute("aria-label", "Falar no WhatsApp");
+    botao.textContent = "💬";
+    document.body.appendChild(botao);
+  }
+
+  const linkInstagram = document.getElementById("link-instagram");
+  if (linkInstagram && CONFIG_LOJA.instagram) {
+    const usuario = CONFIG_LOJA.instagram.replace(/^@/, "");
+    linkInstagram.href = "https://instagram.com/" + usuario;
+    linkInstagram.textContent = "Instagram @" + usuario;
+    linkInstagram.target = "_blank";
+    linkInstagram.rel = "noopener";
+    linkInstagram.hidden = false;
+  }
+}
+
+function renderDepoimentos() {
+  const secao = document.getElementById("depoimentos-secao");
+  const lista = document.getElementById("depoimentos-lista");
+  if (!secao || !lista || !CONFIG_LOJA.depoimentos || CONFIG_LOJA.depoimentos.length === 0) {
+    return;
+  }
+  CONFIG_LOJA.depoimentos.forEach(function (depoimento) {
+    const card = document.createElement("div");
+    card.className = "depoimento-card";
+
+    const texto = document.createElement("p");
+    texto.textContent = "\"" + depoimento.texto + "\"";
+
+    const autor = document.createElement("strong");
+    autor.textContent = depoimento.autor;
+
+    card.appendChild(texto);
+    card.appendChild(autor);
+    lista.appendChild(card);
+  });
+  secao.hidden = false;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   renderizarProdutos();
   renderizarCarrinho();
+  configurarRedesSociais();
+  renderDepoimentos();
 
   const botaoCarrinho = document.getElementById("botao-carrinho");
   if (botaoCarrinho) {
