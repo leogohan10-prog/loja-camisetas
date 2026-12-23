@@ -14,10 +14,15 @@ export default async function handler(req, res) {
   }
 
   const token = process.env.MELHOR_ENVIO_TOKEN;
-  const cepOrigem = process.env.CEP_ORIGEM;
+  const cepOrigem = String(process.env.CEP_ORIGEM || "").replace(/\D/g, "");
 
   if (!token || !cepOrigem) {
     res.status(500).json({ erro: "Serviço de frete não configurado." });
+    return;
+  }
+
+  if (!/^\d{8}$/.test(cepOrigem)) {
+    res.status(500).json({ erro: "CEP_ORIGEM inválido configurado no backend." });
     return;
   }
 
@@ -28,21 +33,13 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (!/^\d{8}$/.test(String(cepOrigem).replace(/\D/g, ""))) {
-    res.status(500).json({ erro: "CEP_ORIGEM inválido configurado no backend." });
-    return;
-  }
-
-  const formatarCep = function (cep) {
-    return String(cep).replace(/\D/g, "").replace(/(\d{5})(\d{3})/, "$1-$2");
-  };
-
-  const volume = [{
+  const volume = {
     weight: Number(process.env.PESO_PACOTE || 0.5),
     length: Number(process.env.COMPRIMENTO_PACOTE || 30),
     height: Number(process.env.ALTURA_PACOTE || 5),
-    width: Number(process.env.LARGURA_PACOTE || 20)
-  }];
+    width: Number(process.env.LARGURA_PACOTE || 20),
+    insurance: Number(process.env.INSURANCE_VALOR || 100)
+  };
 
   try {
     const resposta = await fetch("https://melhorenvio.com.br/api/v2/me/shipment/calculate", {
@@ -50,12 +47,14 @@ export default async function handler(req, res) {
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "Authorization": "Bearer " + token
+        "Authorization": "Bearer " + token,
+        "User-Agent": process.env.APP_USER_AGENT || "AltoPadraoLoja (contato@exemplo.com)"
       },
       body: JSON.stringify({
-        from: { postal_code: formatarCep(cepOrigem) },
-        to: { postal_code: formatarCep(cepDestino) },
-        volume: volume
+        from: { postal_code: cepOrigem },
+        to: { postal_code: cepDestino },
+        volumes: [volume],
+        options: { receipt: false, own_hand: false }
       })
     });
 
@@ -66,15 +65,22 @@ export default async function handler(req, res) {
 
     const dados = await resposta.json();
     const opcoes = [];
+    const erros = [];
 
-    dados.forEach(function (empresa) {
-      (empresa.services || []).forEach(function (servico) {
-        opcoes.push({
-          empresa: empresa.name,
-          servico: servico.name,
-          prazo: servico.delivery_time,
-          preco: parseFloat(servico.shipping_price)
-        });
+    dados.forEach(function (item) {
+      if (item.error) {
+        erros.push(item.error);
+        return;
+      }
+      const preco = parseFloat(item.custom_price || item.shipping_price);
+      if (isNaN(preco)) {
+        return;
+      }
+      opcoes.push({
+        empresa: item.company ? item.company.name : "",
+        servico: item.name,
+        prazo: item.custom_delivery_time || item.delivery_time,
+        preco: preco
       });
     });
 
@@ -83,7 +89,10 @@ export default async function handler(req, res) {
     });
 
     if (opcoes.length === 0) {
-      res.status(200).json({ opcoes: opcoes, debug: { status: resposta.status, dados: dados } });
+      res.status(200).json({
+        opcoes: opcoes,
+        mensagem: erros.length > 0 ? erros[0] : "Nenhum serviço disponível para esta rota."
+      });
       return;
     }
 

@@ -122,6 +122,10 @@ function calcularFrete() {
         status.textContent = dados.erro;
         return;
       }
+      if (dados.mensagem) {
+        status.textContent = dados.mensagem;
+        return;
+      }
       if (!dados.opcoes || dados.opcoes.length === 0) {
         status.textContent = "Nenhuma opção de frete encontrada para este CEP.";
         return;

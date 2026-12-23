@@ -49,7 +49,9 @@ O checkout pode calcular o frete automaticamente pelo Melhor Envio, usando um ba
 2. Em **Settings > Environment Variables**, adicione:
    - `MELHOR_ENVIO_TOKEN`: seu token da Melhor Envio
    - `CEP_ORIGEM`: CEP da loja (somente números)
-   - Opcionais: `PESO_PACOTE` (em kg), `COMPRIMENTO_PACOTE`, `ALTURA_PACOTE`, `LARGURA_PACOTE` (padrão: 0,5 kg e 30x20x5 cm)
+   - Opcionais: `PESO_PACOTE` (em kg), `COMPRIMENTO_PACOTE`, `ALTURA_PACOTE`, `LARGURA_PACOTE` (padrão: 0,5 kg e 30x20x5 cm), `INSURANCE_VALOR` (valor segurado, padrão: 100), `APP_USER_AGENT` (nome da aplicação e e-mail de contato)
+
+> Se a API retornar "Serviço indisponível no momento" para todos os serviços, verifique no painel do Melhor Envio se os serviços de entrega estão **habilitados para integração** e se o `CEP_ORIGEM` está correto.
 3. Faça o deploy. A URL será `https://<projeto>.vercel.app`
 
 ### Ligar o site ao backend
