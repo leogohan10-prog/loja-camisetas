@@ -1,6 +1,6 @@
 const CONFIG_LOJA = {
   nome: "Alto Padrão",
-  whatsapp: "",
+  whatsapp: "5511940541272",
   urlBackend: "https://loja-camisetas-tawny.vercel.app",
   mensagemPagamento: "O pagamento é combinado na confirmação do pedido (Pix, cartão na entrega ou combinar no WhatsApp)."
 };
