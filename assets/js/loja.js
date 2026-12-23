@@ -10,10 +10,19 @@ function renderizarProdutos() {
     const card = document.createElement("article");
     card.className = "card-produto";
 
+    const foto = document.createElement("div");
+    foto.className = "produto-foto";
+
     const imagem = document.createElement("img");
     imagem.src = produto.imagem;
     imagem.alt = produto.nome;
     imagem.className = "produto-imagem";
+
+    const brilho = document.createElement("span");
+    brilho.className = "produto-brilho";
+
+    foto.appendChild(imagem);
+    foto.appendChild(brilho);
 
     const info = document.createElement("div");
     info.className = "produto-info";
@@ -57,7 +66,7 @@ function renderizarProdutos() {
     info.appendChild(descricao);
     info.appendChild(preco);
     info.appendChild(acoes);
-    card.appendChild(imagem);
+    card.appendChild(foto);
     card.appendChild(info);
     grade.appendChild(card);
   });
