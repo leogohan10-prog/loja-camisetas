@@ -28,6 +28,11 @@ export default async function handler(req, res) {
     return;
   }
 
+  if (!/^\d{8}$/.test(String(cepOrigem).replace(/\D/g, ""))) {
+    res.status(500).json({ erro: "CEP_ORIGEM inválido configurado no backend." });
+    return;
+  }
+
   const volume = [{
     weight: Number(process.env.PESO_PACOTE || 500),
     length: Number(process.env.COMPRIMENTO_PACOTE || 30),
@@ -72,6 +77,11 @@ export default async function handler(req, res) {
     opcoes.sort(function (a, b) {
       return a.preco - b.preco;
     });
+
+    if (opcoes.length === 0) {
+      res.status(200).json({ opcoes: opcoes, debug: { status: resposta.status, dados: dados } });
+      return;
+    }
 
     res.status(200).json({ opcoes: opcoes });
   } catch (e) {
