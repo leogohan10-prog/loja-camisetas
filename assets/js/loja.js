@@ -48,7 +48,7 @@ function renderizarProdutos() {
     botao.addEventListener("click", function () {
       adicionarAoCarrinho(produto.id, select.value, 1);
       renderizarCarrinho();
-      exibirAviso(produto.nome + " adicionado ao carrinho!");
+      abrirCarrinho();
     });
 
     acoes.appendChild(select);
@@ -152,22 +152,45 @@ function renderizarCarrinho() {
   document.getElementById("carrinho-total").textContent = formatarPreco(totalCarrinho());
 }
 
-function exibirAviso(mensagem) {
-  let aviso = document.getElementById("aviso-carrinho");
-  if (!aviso) {
-    aviso = document.createElement("div");
-    aviso.id = "aviso-carrinho";
-    aviso.className = "aviso-carrinho";
-    document.body.appendChild(aviso);
+function abrirCarrinho() {
+  const modal = document.getElementById("modal-carrinho");
+  if (!modal) {
+    return;
   }
-  aviso.textContent = mensagem;
-  aviso.classList.add("visivel");
-  setTimeout(function () {
-    aviso.classList.remove("visivel");
-  }, 2500);
+  modal.hidden = false;
+  document.body.classList.add("sem-scroll");
+}
+
+function fecharCarrinho() {
+  const modal = document.getElementById("modal-carrinho");
+  if (!modal) {
+    return;
+  }
+  modal.hidden = true;
+  document.body.classList.remove("sem-scroll");
 }
 
 document.addEventListener("DOMContentLoaded", function () {
   renderizarProdutos();
   renderizarCarrinho();
+
+  const botaoCarrinho = document.getElementById("botao-carrinho");
+  if (botaoCarrinho) {
+    botaoCarrinho.addEventListener("click", abrirCarrinho);
+  }
+
+  const botaoFechar = document.getElementById("fechar-carrinho");
+  if (botaoFechar) {
+    botaoFechar.addEventListener("click", fecharCarrinho);
+  }
+
+  document.querySelectorAll("[data-fechar-carrinho]").forEach(function (elemento) {
+    elemento.addEventListener("click", fecharCarrinho);
+  });
+
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") {
+      fecharCarrinho();
+    }
+  });
 });
