@@ -1,3 +1,5 @@
+import { CATALOGO } from "./catalogo.js";
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -33,13 +35,44 @@ export default async function handler(req, res) {
     return;
   }
 
-  const volume = {
-    weight: Number(process.env.PESO_PACOTE || 0.5),
-    length: Number(process.env.COMPRIMENTO_PACOTE || 30),
-    height: Number(process.env.ALTURA_PACOTE || 5),
-    width: Number(process.env.LARGURA_PACOTE || 20),
-    insurance: Number(process.env.INSURANCE_VALOR || 100)
-  };
+  const itens = (req.body && req.body.itens) || [];
+
+  if (!Array.isArray(itens) || itens.length === 0) {
+    res.status(400).json({ erro: "Carrinho vazio ou itens inválidos." });
+    return;
+  }
+
+  let pesoTotal = 0;
+  let volumeTotal = 0;
+  let valorTotal = 0;
+
+  for (const item of itens) {
+    const produto = CATALOGO[item.id];
+    const quantidade = Number(item.quantidade);
+    if (!produto || !Number.isInteger(quantidade) || quantidade <= 0) {
+      res.status(400).json({ erro: "Item inválido no carrinho." });
+      return;
+    }
+    pesoTotal += produto.peso * quantidade;
+    volumeTotal += produto.volume * quantidade;
+    valorTotal += produto.preco * quantidade;
+  }
+
+  const VOLUME_CAIXA = 30 * 20 * 30;
+  const numCaixas = Math.max(1, Math.ceil(volumeTotal / VOLUME_CAIXA));
+  const pesoCaixa = Math.round((pesoTotal / numCaixas) * 1000) / 1000;
+  const valorSeguro = Math.round(valorTotal * 100) / 100;
+
+  const volumes = [];
+  for (let i = 0; i < numCaixas; i++) {
+    volumes.push({
+      weight: pesoCaixa,
+      length: 30,
+      height: 30,
+      width: 20,
+      insurance: valorSeguro
+    });
+  }
 
   const margem = Number(process.env.MARGEM_FRETE || 2);
 
@@ -55,7 +88,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         from: { postal_code: cepOrigem },
         to: { postal_code: cepDestino },
-        volumes: [volume],
+        volumes: volumes,
         options: { receipt: false, own_hand: false }
       })
     });

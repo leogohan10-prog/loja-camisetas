@@ -112,7 +112,12 @@ function calcularFrete() {
   fetch(CONFIG_LOJA.urlBackend + "/api/frete", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ cepDestino: cep })
+    body: JSON.stringify({
+      cepDestino: cep,
+      itens: obterCarrinho().map(function (item) {
+        return { id: item.produtoId, quantidade: item.quantidade };
+      })
+    })
   })
     .then(function (resposta) {
       return resposta.json();

@@ -49,7 +49,7 @@ O checkout pode calcular o frete automaticamente pelo Melhor Envio, usando um ba
 2. Em **Settings > Environment Variables**, adicione:
    - `MELHOR_ENVIO_TOKEN`: seu token da Melhor Envio
    - `CEP_ORIGEM`: CEP da loja (somente números)
-   - Opcionais: `PESO_PACOTE` (em kg), `COMPRIMENTO_PACOTE`, `ALTURA_PACOTE`, `LARGURA_PACOTE` (padrão: 0,5 kg e 30x20x5 cm), `INSURANCE_VALOR` (valor segurado, padrão: 100), `APP_USER_AGENT` (nome da aplicação e e-mail de contato), `MARGEM_FRETE` (acrésimo no valor do frete em reais, padrão: 2)
+   - Opcionais: `MARGEM_FRETE` (acrésimo no valor do frete em reais, padrão: 2), `APP_USER_AGENT` (nome da aplicação e e-mail de contato)
 
 > Se a API retornar "Serviço indisponível no momento" para todos os serviços, verifique no painel do Melhor Envio se os serviços de entrega estão **habilitados para integração** e se o `CEP_ORIGEM` está correto.
 3. Faça o deploy. A URL será `https://<projeto>.vercel.app`
@@ -59,3 +59,5 @@ O checkout pode calcular o frete automaticamente pelo Melhor Envio, usando um ba
 No `assets/js/produtos.js`, preencha `CONFIG_LOJA.urlBackend` com a URL do projeto na Vercel (ex.: `https://meu-projeto.vercel.app`).
 
 Depois, no checkout, o cliente digita o CEP e clica em **Calcular frete** para ver as opções de entrega com valores e prazos. O frete escolhido entra no total do pedido e na mensagem do WhatsApp.
+
+O peso, volume e preço unitário de cada produto ficam em `api/catalogo.js` — ajuste os valores lá se necessário. O backend calcula o peso e o volume total com base nos itens do carrinho e gera as caixas de envio (30x20x30 cm) automaticamente, para pedidos de qualquer quantidade. O valor segurado é o total do pedido.
