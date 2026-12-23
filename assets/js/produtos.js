@@ -1,6 +1,7 @@
 const CONFIG_LOJA = {
   nome: "Alto Padrão",
   whatsapp: "",
+  urlBackend: "",
   mensagemPagamento: "O pagamento é combinado na confirmação do pedido (Pix, cartão na entrega ou combinar no WhatsApp)."
 };
 

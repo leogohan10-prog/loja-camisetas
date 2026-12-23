@@ -38,3 +38,22 @@ Abra `assets/js/produtos.js` e altere a lista `PRODUTOS`:
 - Carrinho fica apenas no navegador do cliente
 - Nenhum dado de pagamento é trafegado ou armazenado
 - Para receber pagamento online no futuro, o próximo passo é integrar o Mercado Pago (sem mensalidade), usando a página de pagamento hospedada pelo próprio Mercado Pago — nunca colocar chaves secretas no código do site
+
+## Cálculo automático de frete (Melhor Envio)
+
+O checkout pode calcular o frete automaticamente pelo Melhor Envio, usando um backend seguro em `api/frete.js` (função serverless para Vercel). O token da API fica em variável de ambiente e **nunca é commitado no código**.
+
+### Publicar o backend na Vercel
+
+1. Crie uma conta grátis na [Vercel](https://vercel.com) e importe este repositório
+2. Em **Settings > Environment Variables**, adicione:
+   - `MELHOR_ENVIO_TOKEN`: seu token da Melhor Envio
+   - `CEP_ORIGEM`: CEP da loja (somente números)
+   - Opcionais: `PESO_PACOTE`, `COMPRIMENTO_PACOTE`, `ALTURA_PACOTE`, `LARGURA_PACOTE` (padrão: 500g, 30x20x5 cm)
+3. Faça o deploy. A URL será `https://<projeto>.vercel.app`
+
+### Ligar o site ao backend
+
+No `assets/js/produtos.js`, preencha `CONFIG_LOJA.urlBackend` com a URL do projeto na Vercel (ex.: `https://meu-projeto.vercel.app`).
+
+Depois, no checkout, o cliente digita o CEP e clica em **Calcular frete** para ver as opções de entrega com valores e prazos. O frete escolhido entra no total do pedido e na mensagem do WhatsApp.

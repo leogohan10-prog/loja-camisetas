@@ -1,3 +1,21 @@
+let freteSelecionado = null;
+
+function atualizarTotalCheckout() {
+  const totalElement = document.getElementById("resumo-total");
+  if (!totalElement) {
+    return;
+  }
+  const total = totalCarrinho() + (freteSelecionado ? freteSelecionado.preco : 0);
+  totalElement.textContent = formatarPreco(total);
+  const linhaFrete = document.getElementById("resumo-frete");
+  if (freteSelecionado) {
+    linhaFrete.hidden = false;
+    document.getElementById("resumo-frete-valor").textContent = formatarPreco(freteSelecionado.preco);
+  } else {
+    linhaFrete.hidden = true;
+  }
+}
+
 function renderizarResumoCheckout() {
   const container = document.getElementById("resumo-itens");
   if (!container) {
@@ -27,7 +45,7 @@ function renderizarResumoCheckout() {
     container.appendChild(linha);
   });
 
-  document.getElementById("resumo-total").textContent = formatarPreco(totalCarrinho());
+  atualizarTotalCheckout();
 }
 
 function montarMensagemPedido(dados) {
@@ -46,19 +64,99 @@ function montarMensagemPedido(dados) {
     : "Entrega em " + dados.endereco + ", " + dados.numero +
       " - " + dados.cidade + " - CEP " + dados.cep;
 
+  const total = totalCarrinho() + (freteSelecionado ? freteSelecionado.preco : 0);
+  const linhasFrete = freteSelecionado
+    ? [
+        "",
+        "*Frete:* " + freteSelecionado.empresa + " " + freteSelecionado.servico +
+          " (" + freteSelecionado.prazo + " dias) — " + formatarPreco(freteSelecionado.preco)
+      ]
+    : [];
+
   return [
     "Novo pedido - " + CONFIG_LOJA.nome,
     "",
     "*Itens:*",
     linhas.join("\n"),
+    ...linhasFrete,
     "",
-    "*Total: " + formatarPreco(totalCarrinho()) + "*",
+    "*Total: " + formatarPreco(total) + "*",
     "",
     "*Cliente:* " + dados.nome,
     "*WhatsApp:* " + dados.whatsapp,
     "*Entrega:* " + entrega,
     "*Pagamento:* " + CONFIG_LOJA.mensagemPagamento
   ].join("\n");
+}
+
+function calcularFrete() {
+  const status = document.getElementById("frete-status");
+  const container = document.getElementById("frete-opcoes");
+  const cep = document.getElementById("endereco-cep").value.replace(/\D/g, "");
+  container.innerHTML = "";
+  freteSelecionado = null;
+  atualizarTotalCheckout();
+
+  if (!CONFIG_LOJA.urlBackend) {
+    status.textContent = "Cálculo de frete ainda não configurado pela loja.";
+    return;
+  }
+
+  if (cep.length !== 8) {
+    status.textContent = "Digite um CEP válido com 8 números.";
+    return;
+  }
+
+  status.textContent = "Calculando...";
+
+  fetch(CONFIG_LOJA.urlBackend + "/api/frete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ cepDestino: cep })
+  })
+    .then(function (resposta) {
+      return resposta.json();
+    })
+    .then(function (dados) {
+      if (dados.erro) {
+        status.textContent = dados.erro;
+        return;
+      }
+      if (!dados.opcoes || dados.opcoes.length === 0) {
+        status.textContent = "Nenhuma opção de frete encontrada para este CEP.";
+        return;
+      }
+      status.textContent = "Escolha a opção de entrega:";
+      dados.opcoes.forEach(function (opcao) {
+        const label = document.createElement("label");
+        label.className = "frete-opcao";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "frete";
+
+        const texto = document.createElement("span");
+        texto.textContent = opcao.empresa + " " + opcao.servico +
+          " — " + opcao.prazo + " dias — " + formatarPreco(opcao.preco);
+
+        label.appendChild(radio);
+        label.appendChild(texto);
+
+        radio.addEventListener("change", function () {
+          freteSelecionado = opcao;
+          container.querySelectorAll(".frete-opcao").forEach(function (elemento) {
+            elemento.classList.remove("selecionada");
+          });
+          label.classList.add("selecionada");
+          atualizarTotalCheckout();
+        });
+
+        container.appendChild(label);
+      });
+    })
+    .catch(function () {
+      status.textContent = "Não foi possível calcular o frete. Tente novamente.";
+    });
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -83,12 +181,35 @@ document.addEventListener("DOMContentLoaded", function () {
     camposEndereco.forEach(function (campo) {
       campo.required = entrega;
     });
+    const secaoFrete = document.getElementById("frete-secao");
+    if (secaoFrete) {
+      secaoFrete.hidden = !entrega;
+      if (!entrega) {
+        freteSelecionado = null;
+        document.getElementById("frete-opcoes").innerHTML = "";
+        atualizarTotalCheckout();
+      }
+    }
   }
 
   form.querySelectorAll('input[name="metodoEntrega"]').forEach(function (radio) {
     radio.addEventListener("change", atualizarObrigatoriedadeEndereco);
   });
   atualizarObrigatoriedadeEndereco();
+
+  const botaoCalcularFrete = document.getElementById("calcular-frete");
+  if (botaoCalcularFrete) {
+    botaoCalcularFrete.addEventListener("click", calcularFrete);
+  }
+
+  const campoCep = document.getElementById("endereco-cep");
+  if (campoCep) {
+    campoCep.addEventListener("input", function () {
+      freteSelecionado = null;
+      document.getElementById("frete-opcoes").innerHTML = "";
+      atualizarTotalCheckout();
+    });
+  }
 
   form.addEventListener("submit", function (evento) {
     evento.preventDefault();
@@ -112,6 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
       window.open(url, "_blank");
       limparCarrinho();
+      freteSelecionado = null;
       renderizarResumoCheckout();
       form.reset();
       document.getElementById("pedido-resultado").hidden = true;
