@@ -49,7 +49,7 @@ O checkout pode calcular o frete automaticamente pelo Melhor Envio, usando um ba
 2. Em **Settings > Environment Variables**, adicione:
    - `MELHOR_ENVIO_TOKEN`: seu token da Melhor Envio
    - `CEP_ORIGEM`: CEP da loja (somente números)
-   - Opcionais: `PESO_PACOTE`, `COMPRIMENTO_PACOTE`, `ALTURA_PACOTE`, `LARGURA_PACOTE` (padrão: 500g, 30x20x5 cm)
+   - Opcionais: `PESO_PACOTE` (em kg), `COMPRIMENTO_PACOTE`, `ALTURA_PACOTE`, `LARGURA_PACOTE` (padrão: 0,5 kg e 30x20x5 cm)
 3. Faça o deploy. A URL será `https://<projeto>.vercel.app`
 
 ### Ligar o site ao backend
