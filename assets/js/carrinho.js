@@ -65,7 +65,7 @@ function obterDetalheCarrinho() {
       return {
         produtoId: produto.id,
         nome: produto.nome,
-        imagem: produto.imagem,
+        imagem: produto.fotos[0].src,
         preco: produto.preco,
         tamanho: item.tamanho,
         quantidade: item.quantidade,

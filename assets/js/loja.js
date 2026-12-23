@@ -14,8 +14,8 @@ function renderizarProdutos() {
     foto.className = "produto-foto";
 
     const imagem = document.createElement("img");
-    imagem.src = produto.imagem;
-    imagem.alt = produto.nome;
+    imagem.src = produto.fotos[0].src;
+    imagem.alt = produto.nome + " - " + produto.fotos[0].visao;
     imagem.className = "produto-imagem";
 
     const brilho = document.createElement("span");
@@ -23,6 +23,32 @@ function renderizarProdutos() {
 
     foto.appendChild(imagem);
     foto.appendChild(brilho);
+
+    const miniaturas = document.createElement("div");
+    miniaturas.className = "produto-miniaturas";
+
+    produto.fotos.forEach(function (fotoProduto, indice) {
+      const botaoMiniatura = document.createElement("button");
+      botaoMiniatura.type = "button";
+      botaoMiniatura.className = "produto-miniatura" + (indice === 0 ? " ativa" : "");
+      botaoMiniatura.setAttribute("aria-label", "Ver foto " + fotoProduto.visao);
+
+      const miniatura = document.createElement("img");
+      miniatura.src = fotoProduto.src;
+      miniatura.alt = "";
+      botaoMiniatura.appendChild(miniatura);
+
+      botaoMiniatura.addEventListener("click", function () {
+        imagem.src = fotoProduto.src;
+        imagem.alt = produto.nome + " - " + fotoProduto.visao;
+        miniaturas.querySelectorAll(".produto-miniatura").forEach(function (botao) {
+          botao.classList.remove("ativa");
+        });
+        botaoMiniatura.classList.add("ativa");
+      });
+
+      miniaturas.appendChild(botaoMiniatura);
+    });
 
     const info = document.createElement("div");
     info.className = "produto-info";
@@ -67,6 +93,7 @@ function renderizarProdutos() {
     info.appendChild(preco);
     info.appendChild(acoes);
     card.appendChild(foto);
+    card.appendChild(miniaturas);
     card.appendChild(info);
     grade.appendChild(card);
   });
