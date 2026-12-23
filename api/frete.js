@@ -41,6 +41,8 @@ export default async function handler(req, res) {
     insurance: Number(process.env.INSURANCE_VALOR || 100)
   };
 
+  const margem = Number(process.env.MARGEM_FRETE || 2);
+
   try {
     const resposta = await fetch("https://melhorenvio.com.br/api/v2/me/shipment/calculate", {
       method: "POST",
@@ -72,10 +74,11 @@ export default async function handler(req, res) {
         erros.push(item.error);
         return;
       }
-      const preco = parseFloat(item.custom_price || item.shipping_price);
-      if (isNaN(preco)) {
+      const precoBase = parseFloat(item.custom_price || item.shipping_price);
+      if (isNaN(precoBase)) {
         return;
       }
+      const preco = Math.round((precoBase + margem) * 100) / 100;
       opcoes.push({
         empresa: item.company ? item.company.name : "",
         servico: item.name,
