@@ -28,6 +28,15 @@
       <section>
         <h2>Resumo do pedido</h2>
         <div id="resumo-itens" class="resumo-itens"></div>
+        <div class="cupom-secao">
+          <label for="cupom-codigo">Cupom de desconto</label>
+          <div class="cupom-linha">
+            <input type="text" id="cupom-codigo" placeholder="Ex.: PRIMEIRA10">
+            <button type="button" id="aplicar-cupom" class="botao">Aplicar</button>
+          </div>
+          <p id="cupom-status" class="cupom-status"></p>
+        </div>
+        <p id="resumo-desconto" class="resumo-desconto" hidden>Desconto: <strong id="resumo-desconto-valor"></strong></p>
         <p id="resumo-frete" class="resumo-frete" hidden>Frete: <strong id="resumo-frete-valor"></strong></p>
         <p class="carrinho-total">Total: <strong id="resumo-total"></strong></p>
       </section>

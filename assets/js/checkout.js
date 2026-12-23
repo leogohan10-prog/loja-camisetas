@@ -1,12 +1,62 @@
 let freteSelecionado = null;
+let cupomAplicado = null;
+
+function calcularDesconto() {
+  if (!cupomAplicado) {
+    return 0;
+  }
+  const subtotal = totalCarrinho();
+  if (cupomAplicado.percentual) {
+    return Math.round(subtotal * cupomAplicado.percentual) / 100;
+  }
+  if (cupomAplicado.valor) {
+    return Math.min(cupomAplicado.valor, subtotal);
+  }
+  return 0;
+}
+
+function aplicarCupom() {
+  const campo = document.getElementById("cupom-codigo");
+  const status = document.getElementById("cupom-status");
+  const codigo = campo.value.trim().toUpperCase();
+  const cupons = CONFIG_LOJA.cupons || {};
+
+  if (!codigo) {
+    status.textContent = "Digite um cupom.";
+    return;
+  }
+
+  if (!cupons[codigo]) {
+    cupomAplicado = null;
+    status.textContent = "Cupom inválido.";
+    atualizarTotalCheckout();
+    return;
+  }
+
+  cupomAplicado = {
+    codigo: codigo,
+    percentual: cupons[codigo].percentual,
+    valor: cupons[codigo].valor
+  };
+  status.textContent = "Cupom " + codigo + " aplicado!";
+  atualizarTotalCheckout();
+}
 
 function atualizarTotalCheckout() {
   const totalElement = document.getElementById("resumo-total");
   if (!totalElement) {
     return;
   }
-  const total = totalCarrinho() + (freteSelecionado ? freteSelecionado.preco : 0);
+  const desconto = calcularDesconto();
+  const total = Math.max(0, totalCarrinho() - desconto) + (freteSelecionado ? freteSelecionado.preco : 0);
   totalElement.textContent = formatarPreco(total);
+  const linhaDesconto = document.getElementById("resumo-desconto");
+  if (desconto > 0) {
+    linhaDesconto.hidden = false;
+    document.getElementById("resumo-desconto-valor").textContent = "- " + formatarPreco(desconto);
+  } else {
+    linhaDesconto.hidden = true;
+  }
   const linhaFrete = document.getElementById("resumo-frete");
   if (freteSelecionado) {
     linhaFrete.hidden = false;
@@ -64,7 +114,11 @@ function montarMensagemPedido(dados) {
     : "Entrega em " + dados.endereco + ", " + dados.numero +
       " - " + dados.cidade + " - CEP " + dados.cep;
 
-  const total = totalCarrinho() + (freteSelecionado ? freteSelecionado.preco : 0);
+  const desconto = calcularDesconto();
+  const total = Math.max(0, totalCarrinho() - desconto) + (freteSelecionado ? freteSelecionado.preco : 0);
+  const linhasDesconto = desconto > 0
+    ? ["", "*Cupom " + cupomAplicado.codigo + ":* -" + formatarPreco(desconto)]
+    : [];
   const linhasFrete = freteSelecionado
     ? [
         "",
@@ -79,6 +133,7 @@ function montarMensagemPedido(dados) {
     "*Itens:*",
     linhas.join("\n"),
     ...linhasFrete,
+    ...linhasDesconto,
     "",
     "*Total: " + formatarPreco(total) + "*",
     "",
@@ -211,6 +266,11 @@ document.addEventListener("DOMContentLoaded", function () {
     botaoCalcularFrete.addEventListener("click", calcularFrete);
   }
 
+  const botaoAplicarCupom = document.getElementById("aplicar-cupom");
+  if (botaoAplicarCupom) {
+    botaoAplicarCupom.addEventListener("click", aplicarCupom);
+  }
+
   const campoCep = document.getElementById("endereco-cep");
   if (campoCep) {
     campoCep.addEventListener("input", function () {
@@ -243,6 +303,7 @@ document.addEventListener("DOMContentLoaded", function () {
       window.open(url, "_blank");
       limparCarrinho();
       freteSelecionado = null;
+      cupomAplicado = null;
       renderizarResumoCheckout();
       form.reset();
       document.getElementById("pedido-resultado").hidden = true;
